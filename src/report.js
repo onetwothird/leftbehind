@@ -44,7 +44,7 @@ export function toMarkdown(result) {
     const fence = '`'.repeat(Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length)) + 1);
     return fence.length > 1 ? `${fence} ${text} ${fence}` : `\`${text}\``;
   };
-  const out = [`### leftbehind: ${result.changes.length} change(s) outside the project`, ''];
+  const out = [`### leftbehind: ${result.changes.length} ${result.changes.length === 1 ? 'change' : 'changes'} outside the project`, ''];
   for (const change of result.changes) {
     out.push(`- **${SECTIONS[change.section]}** ${change.kind}: ${code(change.name)}${change.detail ? ` (${change.detail})` : ''}${change.warning ? `. **Check:** ${change.warning}` : ''}`);
   }
