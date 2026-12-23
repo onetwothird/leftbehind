@@ -1,7 +1,7 @@
 {
   "name": "leftbehind",
   "version": "0.1.0",
-  "description": "See what an AI coding agent, installer or script left behind on your computer outside your project.",
+  "description": "See what AI coding agents, installers and scripts change on your computer outside your project.",
   "type": "module",
   "bin": {
     "leftbehind": "bin/leftbehind.js"
@@ -23,9 +23,12 @@
     "claude-code",
     "codex",
     "cursor",
+    "mcp",
     "cli",
     "developer-tools",
     "security",
+    "audit",
+    "system-monitoring",
     "windows",
     "macos",
     "linux"
