@@ -1,137 +1,169 @@
-# leftbehind
+<h1 align="center">leftbehind</h1>
 
-**See what an AI coding agent, installer or script left behind on your computer.**
+<p align="center">
+  <strong>See what AI coding agents, installers and scripts change on your computer outside your project.</strong>
+</p>
 
-`git diff` shows what changed inside your project. It does not show the global
-package, the PATH entry, the startup item or the dev server that is still running.
-`leftbehind` does.
+<p align="center">
+  <a href="https://github.com/onetwothird/leftbehind/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/onetwothird/leftbehind/actions/workflows/test.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <img alt="Node.js 22 or newer" src="https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen.svg">
+</p>
 
-```
-$ leftbehind run -- claude
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#what-it-checks">What it checks</a> ·
+  <a href="#privacy-and-security">Privacy</a> ·
+  <a href="#limitations">Limitations</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
 
-leftbehind  changes outside your project, over 14 min
+`git diff` shows what changed inside your repository. It does not show the global package,
+the startup item, the new MCP server or the dev server that is still running. `leftbehind`
+compares your system before and after a command, then prints a receipt of what is different.
 
-Starts by itself
-  + HKCU\Software\Microsoft\Windows\CurrentVersion\Run\node-helper
-      ! runs again without you starting it
+<p align="center">
+  <img alt="A leftbehind receipt listing a startup item, a running program, an MCP server, a Git setting and a global npm package" src="assets/receipt.svg" width="740">
+</p>
 
-Still running
-  + node.exe on port 3000
-      ! other devices on your network may be able to reach it
+<p align="center"><sub>Real output from a demo script run in a temporary home folder.</sub></p>
 
-Settings files
-  ~ ~\.gitconfig  2 new, 0 removed line(s)
-      + [core]
-      + hooksPath = C:/tools/hooks
-      ! can run a program or redirect Git in every repository
+## Features
 
-Global npm packages
-  + tsx  4.20.3
+- **Works with any command.** Use it with Claude Code, Codex, an installer or a setup script.
+- **Highlights what matters.** Startup items, MCP servers, risky Git settings and programs
+  open to your network are marked for review.
+- **Suggests how to undo changes.** It prints undo commands where it can and never runs them.
+- **Automatic receipts for Claude Code.** One command adds a receipt to every session.
+- **Private by design.** There is no network code, no account and no telemetry.
+- **No dependencies.** It needs only Node.js and tools that come with your system.
 
-To undo (check first, nothing was run)
-  reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "node-helper"
-  taskkill /pid 18244
-  npm rm -g tsx
-```
+## Installation
 
-*An example of what a receipt looks like.*
-
-- Works on Windows, macOS and Linux
-- Works with any agent or command: Claude Code, Codex, Cursor's CLI, `npm install -g`, a setup script
-- No dependencies, no account, no network use
-- Only reads your system. It suggests undo commands but never runs them
-
-## Install
-
-You need [Node.js](https://nodejs.org) 22 or newer.
+Requires [Node.js](https://nodejs.org) 22 or newer and [Git](https://git-scm.com).
 
 ```sh
 npm install -g github:onetwothird/leftbehind
 ```
 
-## Use it
+To remove it, run `leftbehind uninstall-hook` if you installed the hook, then
+`npm uninstall -g leftbehind`.
 
-**Around one command:**
+## Usage
+
+### Check a single command
 
 ```sh
 leftbehind run -- claude
 leftbehind run -- npm install -g some-tool
 ```
 
-**For every Claude Code session:**
+The command's output and exit code are passed through unchanged. The receipt is written to
+standard error.
+
+### Check every Claude Code session
 
 ```sh
 leftbehind install-hook
 ```
 
-This adds two hooks to `~/.claude/settings.json` and keeps a backup next to it. A receipt
-is saved when each session ends. Run `leftbehind last` to read it, or
-`leftbehind uninstall-hook` to stop.
+This adds two hooks to `~/.claude/settings.json` and saves a backup of the file next to it.
+A receipt is saved when each session ends.
 
-**By hand:**
+### Check anything else
 
 ```sh
 leftbehind start
-# ...do anything...
+# Do some work, in any app
 leftbehind receipt
 ```
 
-Add `--json` or `--md` to `receipt` and `last` for other formats.
+### Commands
+
+| Command | Description |
+|---|---|
+| `leftbehind run -- <command>` | Run a command, then show what changed |
+| `leftbehind start` | Take a snapshot of the system |
+| `leftbehind receipt` | Show what changed since `start` |
+| `leftbehind last` | Show the most recent receipt again |
+| `leftbehind install-hook` | Create a receipt for every Claude Code session |
+| `leftbehind uninstall-hook` | Remove the Claude Code hooks |
+
+`receipt` and `last` accept `--json` for scripts and `--md` for Markdown.
 
 ## What it checks
 
-| | Windows | macOS | Linux |
-|---|---|---|---|
-| Global npm packages | yes | yes | yes |
-| Python packages in your user folder | yes | yes | yes |
-| Tools from cargo, go, bun, deno, dotnet and `~/.local/bin` | yes | yes | yes |
-| Homebrew packages | | yes | |
-| Shell, Git, SSH, npm, cloud and agent settings files, and `hosts` | yes | yes | yes |
-| MCP servers for Claude Code, Cursor, Gemini and Windsurf | yes | yes | yes |
-| Programs still listening on a port | yes | yes | yes |
-| New files and folders at the top of your home folder | yes | yes | yes |
-| Things that start by themselves | Run keys, Startup folder, tasks, services | LaunchAgents, LaunchDaemons, cron | autostart, systemd, cron |
-| Saved PATH and environment variables | yes | in shell files | in shell files |
+| Area | Windows | macOS | Linux |
+|---|:---:|:---:|:---:|
+| Global npm packages | ✓ | ✓ | ✓ |
+| Python packages in your user folder | ✓ | ✓ | ✓ |
+| Tools from Cargo, Go, Bun, Deno, .NET and `~/.local/bin` | ✓ | ✓ | ✓ |
+| Homebrew packages | – | ✓ | – |
+| Shell, Git, SSH, npm, cloud and agent settings, and the `hosts` file | ✓ | ✓ | ✓ |
+| MCP servers for Claude Code, Cursor, Gemini and Windsurf | ✓ | ✓ | ✓ |
+| Programs listening on a network port | ✓ | ✓ | ✓ |
+| New items at the top of your home folder | ✓ | ✓ | ✓ |
+| Startup items and background services | ✓ | ✓ | ✓ |
+| Scheduled tasks or cron jobs | ✓ | ✓ | ✓ |
+| Saved PATH and environment variables | ✓ | Shell files | Shell files |
 
-## Your privacy
+## How it works
 
-- Nothing leaves your computer. There is no network code.
-- File contents are not stored. A snapshot keeps a hash of each line, which is enough to
-  tell which lines are new. Cron lines are stored with secrets hidden.
-- Environment variables are shown by name, never by value. PATH folders are the exception.
-- Files made for keys and passwords, such as `.npmrc`, `.aws/credentials` and SSH keys, are
-  reported as changed without showing any lines.
-- In other files, values that look like secrets are hidden. This is a best guess, so read a
-  receipt before you share it.
-- Snapshots and receipts are kept in `~/.leftbehind` and deleted after 30 days.
+1. **Snapshot.** `leftbehind` records the state of the areas above. For settings files, it
+   stores a hash of each line instead of the text.
+2. **Run.** Your command or session runs as usual.
+3. **Compare.** A second snapshot is compared with the first. If an area could not be read,
+   the receipt says so instead of guessing.
 
-## Limits
+## Privacy and security
 
-- It compares before and after. It cannot prove **who** made a change, so another program
-  running at the same time can show up too.
-- It checks the places listed above, not your whole disk. An empty receipt does not prove
-  that nothing changed.
-- It is not a sandbox and does not block anything.
-- It does not see remote changes such as deployments, pushes or database writes.
-- Some scheduled tasks and programs are only visible to an administrator.
+- **Nothing leaves your computer.** The tool contains no network code.
+- **File contents are not stored in snapshots.** Cron lines are the exception, and they are
+  stored with likely secrets hidden.
+- **Receipts can include new lines** from settings files, with likely secrets hidden. Files
+  meant for credentials, such as `.npmrc`, `.aws/credentials` and SSH keys, are reported
+  without showing any lines.
+- **Environment variables are shown by name only**, except for PATH folders.
+- **Data stays in `~/.leftbehind`** and is cleaned up after 30 days as you use the tool.
+
+Hiding secrets is a best effort. Review a receipt before you share it.
+
+## Limitations
+
+- A receipt shows what changed during a period, not **who** changed it. Other programs
+  running at the same time can appear in it.
+- Only the areas listed above are checked. An empty receipt does not prove that nothing
+  changed.
+- It reports changes after they happen. It is not a sandbox and does not block anything.
+- Remote changes, such as deployments, pushes and database writes, are not detected.
+- Some system tasks and programs are visible only to an administrator.
 - Programs on high, randomly assigned ports are ignored.
 
-## Similar tools
+## Related projects
 
-- [agentprint](https://github.com/jatingargiitk/agentprint) (Python) can put dotfiles back.
-- [zeroside](https://github.com/zeroside-dev/zeroside) (macOS and Linux) cleans up processes, packages and worktrees.
-- [try](https://github.com/binpash/try) (Linux) shows a command's file changes before they are real.
-- [sideledger](https://github.com/sohaibt/sideledger) tracks remote effects such as deploys and pushes.
+| Project | Focus |
+|---|---|
+| [agentprint](https://github.com/jatingargiitk/agentprint) | Compares and restores dotfiles, written in Python |
+| [zeroside](https://github.com/zeroside-dev/zeroside) | Cleans up processes, packages and worktrees on macOS and Linux |
+| [try](https://github.com/binpash/try) | Previews a command's file changes on Linux before applying them |
+| [sideledger](https://github.com/sohaibt/sideledger) | Tracks remote effects, such as deployments and pushes |
 
 ## Contributing
 
-Ideas for more places to check are very welcome. Open an issue that says what was left
-behind and where. To run the tests:
+Bug reports, ideas and pull requests are welcome. If a tool left something behind that
+`leftbehind` missed, please [open an issue](https://github.com/onetwothird/leftbehind/issues)
+that says what it was and where you found it.
 
 ```sh
+git clone https://github.com/onetwothird/leftbehind.git
+cd leftbehind
 npm test
 ```
 
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org).
+
 ## License
 
-[MIT](LICENSE)
+Released under the [MIT License](LICENSE).
