@@ -137,7 +137,7 @@ export async function compare(before, after) {
       if (section === 'npm' || section === 'python') {
         detail = kind === 'changed' ? `${a || '?'} -> ${b || '?'}` : a ?? b;
       } else if (section === 'files' && kind === 'changed') {
-        detail = b.lines && a.lines ? `${lines.length} new, ${removedLines} removed line(s)` : 'changed';
+        detail = b.lines && a.lines ? `+${lines.length} -${removedLines} ${lines.length + removedLines === 1 ? 'line' : 'lines'}` : 'changed';
       }
       changes.push({
         section,
