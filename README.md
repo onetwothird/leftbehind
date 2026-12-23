@@ -7,8 +7,8 @@
 <p align="center">
   <a href="https://github.com/onetwothird/leftbehind/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/onetwothird/leftbehind/actions/workflows/test.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <img alt="Node.js 22 or newer" src="https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg">
-  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen.svg">
+  <img alt="Written in Rust" src="https://img.shields.io/badge/written%20in-Rust-b7410e.svg">
+  <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg">
 </p>
 
 <p align="center">
@@ -38,18 +38,26 @@ compares your system before and after a command, then prints a receipt of what i
 - **Suggests how to undo changes.** It prints undo commands where it can and never runs them.
 - **Automatic receipts for Claude Code.** One command adds a receipt to every session.
 - **Private by design.** There is no network code, no account and no telemetry.
-- **No dependencies.** It needs only Node.js and tools that come with your system.
+- **One small program.** It is written in Rust and needs nothing else installed.
 
 ## Installation
 
-Requires [Node.js](https://nodejs.org) 22 or newer and [Git](https://git-scm.com).
+**Download:** get the file for your system from
+[Releases](https://github.com/onetwothird/leftbehind/releases), unpack it, and put the program in a
+folder on your PATH. The files are not code-signed, so Windows or macOS may ask you to
+confirm the first time.
+
+**With [Rust](https://rustup.rs) 1.88 or newer:**
 
 ```sh
-npm install -g github:onetwothird/leftbehind
+cargo install --locked --git https://github.com/onetwothird/leftbehind
 ```
 
-To remove it, run `leftbehind uninstall-hook` if you installed the hook, then
-`npm uninstall -g leftbehind`.
+To remove it, run `leftbehind uninstall-hook` if you installed the hook, then delete the
+program or run `cargo uninstall leftbehind`.
+
+Version 0.1 was a Node.js package. After installing this version, run
+`npm uninstall -g leftbehind`, then `leftbehind install-hook` if you use the hook.
 
 ## Usage
 
@@ -159,7 +167,7 @@ that says what it was and where you found it.
 ```sh
 git clone https://github.com/onetwothird/leftbehind.git
 cd leftbehind
-npm test
+cargo test
 ```
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org).
