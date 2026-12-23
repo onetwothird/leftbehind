@@ -1,0 +1,81 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+env:
+  CARGO_TERM_COLOR: always
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  TAG: ${{ github.ref_name }}
+  PROGRAM: leftbehind
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check that the tag matches the version
+        run: test "$TAG" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
+      - run: gh release create "$TAG" --verify-tag --generate-notes
+  # Each system adds its own file, so one that has to wait does not hold up the others.
+  build:
+    needs: create
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows-x64
+            targets: x86_64-pc-windows-msvc
+            flags: -C target-feature=+crt-static
+          - os: ubuntu-latest
+            name: linux-x64
+            targets: x86_64-unknown-linux-musl
+          - os: macos-latest
+            name: macos
+            targets: aarch64-apple-darwin x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup update stable --no-self-update
+      - run: cargo test --locked
+      - name: Build
+        env:
+          RUSTFLAGS: ${{ matrix.flags }}
+          TARGETS: ${{ matrix.targets }}
+        run: |
+          for target in $TARGETS; do
+            rustup target add "$target"
+            cargo build --release --locked --target "$target"
+          done
+      - name: Package
+        env:
+          NAME: ${{ matrix.name }}
+        run: |
+          mkdir dist
+          cp README.md LICENSE dist/
+          file="$PROGRAM-$NAME"
+          case "$RUNNER_OS" in
+            Windows)
+              cp target/*/release/"$PROGRAM".exe dist/
+              file="$file.zip"
+              (cd dist && 7z a "../$file" ./*)
+              ;;
+            macOS)
+              lipo -create -output "dist/$PROGRAM" target/*-apple-darwin/release/"$PROGRAM"
+              file="$file.tar.gz"
+              tar -czf "$file" -C dist .
+              ;;
+            *)
+              cp target/*/release/"$PROGRAM" dist/
+              file="$file.tar.gz"
+              tar -czf "$file" -C dist .
+              ;;
+          esac
+          shasum -a 256 "$file" > "$file.sha256"
+          gh release upload "$TAG" "$file" "$file.sha256"
