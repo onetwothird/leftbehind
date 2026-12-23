@@ -77,5 +77,10 @@ jobs:
               tar -czf "$file" -C dist .
               ;;
           esac
-          shasum -a 256 "$file" > "$file.sha256"
+          # macOS has shasum, Windows has sha256sum, and Linux has both.
+          if command -v sha256sum > /dev/null; then
+            sha256sum "$file" > "$file.sha256"
+          else
+            shasum -a 256 "$file" > "$file.sha256"
+          fi
           gh release upload "$TAG" "$file" "$file.sha256"
