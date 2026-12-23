@@ -1,0 +1,42 @@
+[package]
+name = "leftbehind"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+description = "See what AI coding agents, installers and scripts change on your computer outside your project."
+license = "MIT"
+repository = "https://github.com/onetwothird/leftbehind"
+readme = "README.md"
+keywords = ["ai-agents", "claude-code", "audit", "security", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+include = ["/src", "/tests", "/README.md", "/LICENSE"]
+
+[dependencies]
+anstream = "1"
+anyhow = "1"
+clap = { version = "4.6", features = ["derive"] }
+ctrlc = "3"
+jiff = { version = "0.2", features = ["serde"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+
+[dev-dependencies]
+tempfile = "3"
+
+# A small stand-in for an agent, used by the tests.
+[[example]]
+name = "fake_agent"
+path = "tests/support/fake_agent.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
