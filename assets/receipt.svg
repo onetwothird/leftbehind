@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 677" width="740" height="677" role="img" aria-labelledby="t">
+<title id="t">A leftbehind receipt listing a startup item, a running program, an MCP server, a Git setting and a global npm package</title>
+<rect x=".5" y=".5" width="739" height="676" rx="10" fill="#0d1117" stroke="#3d444d"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="42" cy="20" r="6" fill="#febc2e"/><circle cx="62" cy="20" r="6" fill="#28c840"/>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace" font-size="14" fill="#d1d7e0">
+<text y="58"><tspan x="24.0" textLength="8.4" fill="#9198a1">$</tspan><tspan x="40.9" textLength="269.8" >leftbehind run -- node agent.mjs</tspan></text>
+<text y="100"><tspan x="24.0" textLength="84.3" fill="#f0f6fc" font-weight="700">leftbehind</tspan><tspan x="125.2" textLength="337.2" fill="#9198a1">changes outside your project, over 3 sec</tspan></text>
+<text y="142"><tspan x="24.0" textLength="134.9" fill="#f0f6fc" font-weight="700">Starts by itself</tspan></text>
+<text y="163"><tspan x="40.9" textLength="8.4" fill="#56d364">+</tspan><tspan x="57.7" textLength="657.5" >~\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\dev-helper.cmd</tspan></text>
+<text y="184"><tspan x="74.6" textLength="303.5" fill="#e3b341">! runs again without you starting it</tspan></text>
+<text y="226"><tspan x="24.0" textLength="109.6" fill="#f0f6fc" font-weight="700">Still running</tspan></text>
+<text y="247"><tspan x="40.9" textLength="8.4" fill="#56d364">+</tspan><tspan x="57.7" textLength="177.0" >node.exe on port 3000</tspan></text>
+<text y="289"><tspan x="24.0" textLength="92.7" fill="#f0f6fc" font-weight="700">MCP servers</tspan></text>
+<text y="310"><tspan x="40.9" textLength="8.4" fill="#56d364">+</tspan><tspan x="57.7" textLength="286.6" >browser-tools (~/.cursor/mcp.json)</tspan></text>
+<text y="331"><tspan x="74.6" textLength="396.2" fill="#e3b341">! your AI agents can use this in later sessions</tspan></text>
+<text y="373"><tspan x="24.0" textLength="118.0" fill="#f0f6fc" font-weight="700">Settings files</tspan></text>
+<text y="394"><tspan x="40.9" textLength="8.4" fill="#e3b341">~</tspan><tspan x="57.7" textLength="101.2" >~\.gitconfig</tspan><tspan x="175.7" textLength="92.7" fill="#9198a1">+2 -0 lines</tspan></text>
+<text y="415"><tspan x="74.6" textLength="67.4" fill="#9198a1">+ [core]</tspan></text>
+<text y="436"><tspan x="74.6" textLength="236.0" fill="#9198a1">+ hooksPath = C:/tools/hooks</tspan></text>
+<text y="457"><tspan x="74.6" textLength="463.6" fill="#e3b341">! can run a program or redirect Git in every repository</tspan></text>
+<text y="499"><tspan x="24.0" textLength="160.2" fill="#f0f6fc" font-weight="700">Global npm packages</tspan></text>
+<text y="520"><tspan x="40.9" textLength="8.4" fill="#56d364">+</tspan><tspan x="57.7" textLength="25.3" >tsx</tspan><tspan x="99.9" textLength="50.6" fill="#9198a1">4.20.3</tspan></text>
+<text y="562"><tspan x="24.0" textLength="320.3" fill="#f0f6fc" font-weight="700">To undo (check first, nothing was run)</tspan></text>
+<text y="583"><tspan x="40.9" textLength="160.2" >taskkill /pid 29360</tspan></text>
+<text y="604"><tspan x="40.9" textLength="109.6" >npm rm -g tsx</tspan></text>
+<text y="646"><tspan x="24.0" textLength="615.4" fill="#9198a1">Another program may have made some of these changes during the same time.</tspan></text>
+</g>
+</svg>
